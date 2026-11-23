@@ -946,7 +946,7 @@ const handleUpdateUser = async () => {
                   >
                     <option value="SMPP">SMPP</option>
                     <option value="WEB">WEB</option>
-                    <option value="HTTP">API</option>
+                    <option value="API">API</option>
                   </select>
                 </div>
 
