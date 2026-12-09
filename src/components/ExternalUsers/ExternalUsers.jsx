@@ -105,7 +105,7 @@ const checkUsernameAvailability = async (val) => {
 
 // Handle input change with character length check (> 3 characters)
 const handleUsernameChange = (e) => {
-  const value = e.target.value;
+  const value = e.target.value.replace(/\s+/g, "");
 
   // Update form state
   setAddFormData((prev) => ({ ...prev, userName: value }));

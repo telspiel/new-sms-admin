@@ -79,6 +79,301 @@ const UserwiseRouting = () => {
     }
   };
 
+  //Show ALL if i get null or UNKNOWN
+const getDisplayName = (item) => {
+  return item.name === null ||
+    item.name === "UNKNOWN" ||
+    item.id === 0
+    ? "ALL"
+    : item.name;
+};
+
+  // Sender ID dropdown state & ref
+const [isSenderOpen, setIsSenderOpen] = useState(false);
+const [senderSearchTerm, setSenderSearchTerm] = useState("");
+const senderDropdownRef = useRef(null);
+
+// Group dropdown state & ref
+const [isGroupOpen, setIsGroupOpen] = useState(false);
+const [groupSearchTerm, setGroupSearchTerm] = useState("");
+const groupDropdownRef = useRef(null);
+
+// Selected display objects
+const selectedSenderObj = senderIds.find(
+  (item) => String(item.id) === String(selectedSenderId)
+);
+const selectedSenderLabel =
+  String(selectedSenderId) === "0"
+    ? "ALL"
+    : selectedSenderObj
+    ? getDisplayName(selectedSenderObj)
+    : "-- Select --";
+
+const selectedGroupObj = groups.find(
+  (item) => String(item.id) === String(selectedGroup)
+);
+
+// Filtered options
+const normalizedSenderSearch = senderSearchTerm.toLowerCase().trim();
+const showAllOption =
+  !normalizedSenderSearch || "all".includes(normalizedSenderSearch);
+
+const filteredSenderIds = senderIds.filter(
+  (item) =>
+    item.id !== 0 &&
+    getDisplayName(item).toLowerCase().includes(normalizedSenderSearch)
+);
+
+const filteredGroups = groups.filter((item) =>
+  item.name.toLowerCase().includes(groupSearchTerm.toLowerCase().trim())
+);
+
+// Close open dropdowns when clicking outside
+useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (
+      senderDropdownRef.current &&
+      !senderDropdownRef.current.contains(event.target)
+    ) {
+      setIsSenderOpen(false);
+    }
+
+    if (
+      groupDropdownRef.current &&
+      !groupDropdownRef.current.contains(event.target)
+    ) {
+      setIsGroupOpen(false);
+    }
+  };
+
+  if (isSenderOpen || isGroupOpen) {
+    document.addEventListener("mousedown", handleClickOutside);
+  }
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, [isSenderOpen, isGroupOpen]);
+
+// Selection handlers
+const handleSenderSelect = (senderId) => {
+  setSelectedSenderId(senderId);
+  setIsSenderOpen(false);
+  setSenderSearchTerm("");
+};
+
+const handleGroupSelect = (groupId) => {
+  setSelectedGroup(groupId);
+  setIsGroupOpen(false);
+  setGroupSearchTerm("");
+};
+
+// Circle dropdown state & ref
+const [isCircleOpen, setIsCircleOpen] = useState(false);
+const [circleSearchTerm, setCircleSearchTerm] = useState("");
+const circleDropdownRef = useRef(null);
+
+// Carrier dropdown state & ref
+const [isCarrierOpen, setIsCarrierOpen] = useState(false);
+const [carrierSearchTerm, setCarrierSearchTerm] = useState("");
+const carrierDropdownRef = useRef(null);
+
+// Selected display objects
+const selectedCircleObj = circles.find(
+  (item) => String(item.id) === String(selectedCircle)
+);
+
+const selectedCarrierObj = carriers.find(
+  (item) => String(item.id) === String(selectedCarrier)
+);
+
+// Filtered options
+const filteredCircles = circles.filter((item) =>
+  getDisplayName(item)
+    .toLowerCase()
+    .includes(circleSearchTerm.toLowerCase().trim())
+);
+
+const filteredCarriers = carriers.filter((item) =>
+  getDisplayName(item)
+    .toLowerCase()
+    .includes(carrierSearchTerm.toLowerCase().trim())
+);
+
+// Close open dropdowns when clicking outside
+useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (
+      circleDropdownRef.current &&
+      !circleDropdownRef.current.contains(event.target)
+    ) {
+      setIsCircleOpen(false);
+    }
+
+    if (
+      carrierDropdownRef.current &&
+      !carrierDropdownRef.current.contains(event.target)
+    ) {
+      setIsCarrierOpen(false);
+    }
+  };
+
+  if (isCircleOpen || isCarrierOpen) {
+    document.addEventListener("mousedown", handleClickOutside);
+  }
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, [isCircleOpen, isCarrierOpen]);
+
+// Selection handlers
+const handleCircleSelect = (circleId) => {
+  setSelectedCircle(circleId);
+  setIsCircleOpen(false);
+  setCircleSearchTerm("");
+};
+
+const handleCarrierSelect = (carrierId) => {
+  setSelectedCarrier(carrierId);
+  setIsCarrierOpen(false);
+  setCarrierSearchTerm("");
+};
+
+//Select dropdown for edit modal
+const [editSenderOpen, setEditSenderOpen] = useState(false);
+const [editSenderSearch, setEditSenderSearch] = useState("");
+const editSenderRef = useRef(null);
+
+const [editCircleOpen, setEditCircleOpen] = useState(false);
+const [editCircleSearch, setEditCircleSearch] = useState("");
+const editCircleRef = useRef(null);
+
+const [editCarrierOpen, setEditCarrierOpen] = useState(false);
+const [editCarrierSearch, setEditCarrierSearch] = useState("");
+const editCarrierRef = useRef(null);
+
+const [editGroupOpen, setEditGroupOpen] = useState(false);
+const [editGroupSearch, setEditGroupSearch] = useState("");
+const editGroupRef = useRef(null);
+
+// Selected display objects / labels
+const selectedEditSenderObj = senderIds.find(
+  (item) => String(item.id) === String(editSenderId)
+);
+const selectedEditSenderLabel =
+  String(editSenderId) === "0"
+    ? "ALL"
+    : selectedEditSenderObj
+    ? getDisplayName(selectedEditSenderObj)
+    : "-- Select --";
+
+const selectedEditCircleObj = circles.find(
+  (item) => String(item.id) === String(editCircle)
+);
+
+const selectedEditCarrierObj = carriers.find(
+  (item) => String(item.id) === String(editCarrier)
+);
+
+const selectedEditGroupObj = groups.find(
+  (item) => String(item.id) === String(editGroup)
+);
+
+// Filtered options
+const normalizedEditSenderSearch = editSenderSearch.toLowerCase().trim();
+const showEditAllOption =
+  !normalizedEditSenderSearch || "all".includes(normalizedEditSenderSearch);
+
+const filteredEditSenderIds = senderIds.filter(
+  (item) =>
+    item.id !== 0 &&
+    getDisplayName(item).toLowerCase().includes(normalizedEditSenderSearch)
+);
+
+const filteredEditCircles = circles.filter((item) =>
+  getDisplayName(item)
+    .toLowerCase()
+    .includes(editCircleSearch.toLowerCase().trim())
+);
+
+const filteredEditCarriers = carriers.filter((item) =>
+  getDisplayName(item)
+    .toLowerCase()
+    .includes(editCarrierSearch.toLowerCase().trim())
+);
+
+const filteredEditGroups = groups.filter((item) =>
+  item.name.toLowerCase().includes(editGroupSearch.toLowerCase().trim())
+);
+
+// Helper to close all edit modal dropdowns at once
+const closeAllEditDropdowns = () => {
+  setEditSenderOpen(false);
+  setEditCircleOpen(false);
+  setEditCarrierOpen(false);
+  setEditGroupOpen(false);
+};
+
+// Close open edit dropdowns when clicking outside
+useEffect(() => {
+  const handleEditClickOutside = (event) => {
+    if (editSenderRef.current && !editSenderRef.current.contains(event.target)) {
+      setEditSenderOpen(false);
+    }
+    if (editCircleRef.current && !editCircleRef.current.contains(event.target)) {
+      setEditCircleOpen(false);
+    }
+    if (
+      editCarrierRef.current &&
+      !editCarrierRef.current.contains(event.target)
+    ) {
+      setEditCarrierOpen(false);
+    }
+    if (editGroupRef.current && !editGroupRef.current.contains(event.target)) {
+      setEditGroupOpen(false);
+    }
+  };
+
+  if (
+    editSenderOpen ||
+    editCircleOpen ||
+    editCarrierOpen ||
+    editGroupOpen
+  ) {
+    document.addEventListener("mousedown", handleEditClickOutside);
+  }
+
+  return () => {
+    document.removeEventListener("mousedown", handleEditClickOutside);
+  };
+}, [editSenderOpen, editCircleOpen, editCarrierOpen, editGroupOpen]);
+
+// Selection handlers
+const handleEditSenderSelect = (senderId) => {
+  setEditSenderId(senderId);
+  setEditSenderOpen(false);
+  setEditSenderSearch("");
+};
+
+const handleEditCircleSelect = (circleId) => {
+  setEditCircle(circleId);
+  setEditCircleOpen(false);
+  setEditCircleSearch("");
+};
+
+const handleEditCarrierSelect = (carrierId) => {
+  setEditCarrier(carrierId);
+  setEditCarrierOpen(false);
+  setEditCarrierSearch("");
+};
+
+const handleEditGroupSelect = (groupId) => {
+  setEditGroup(groupId);
+  setEditGroupOpen(false);
+  setEditGroupSearch("");
+};
+
   //==========API to get Routed Uers=====================
   const getUserwiseMessageType = async (type) => {
   try {
@@ -165,14 +460,7 @@ const getEditUserRoutingData = async () => {
   }
 };
 
-//Show ALL if i get null or UNKNOWN
-const getDisplayName = (item) => {
-  return item.name === null ||
-    item.name === "UNKNOWN" ||
-    item.id === 0
-    ? "ALL"
-    : item.name;
-};
+
 
 const handleTypeChange = (type) => {
   setSelectedType(type);
@@ -501,70 +789,233 @@ const updateUserRouting = async () => {
 
             <div className="routing-modal-body">
 
-                {/* Sender ID */}
+              {/* Sender ID */}
+              <div className="routing-modal-field" ref={senderDropdownRef}>
+              <label>
+                Sender ID <span>*</span>
+              </label>
 
-                <div className="routing-modal-field">
-                <label>
-                    Sender ID <span>*</span>
-                </label>
+              <div className="custom-user-dropdown">
+                <button
+                  type="button"
+                  className={`dropdown-trigger ${isSenderOpen ? "active" : ""}`}
+                  onClick={() => {
+                    setIsSenderOpen((prev) => !prev);
+                    setIsGroupOpen(false);
+                  }}
+                >
+                  <p
+                    className={`trigger-text ${
+                      selectedSenderId === "" || selectedSenderId === undefined
+                        ? "placeholder"
+                        : ""
+                    }`}
+                  >
+                    {selectedSenderLabel}
+                  </p>
+                  {isSenderOpen ? (
+                    <ChevronUp size={16} className="chevron-icon" />
+                  ) : (
+                    <ChevronDown size={16} className="chevron-icon" />
+                  )}
+                </button>
 
-                <select
-                value={selectedSenderId}
-                onChange={(e) => setSelectedSenderId(e.target.value)}
-              >
-                <option value="">-- Select --</option>
+                {isSenderOpen && (
+                  <div className="dropdown-menu">
+                    <div className="dropdown-search-container">
+                      <input
+                        type="text"
+                        className="dropdown-search-input"
+                        placeholder="Search sender ID..."
+                        value={senderSearchTerm}
+                        onChange={(e) => setSenderSearchTerm(e.target.value)}
+                        autoFocus
+                      />
+                    </div>
 
-                <option value={0}>ALL</option>
+                    <div className="dropdown-options-list">
+                      <div
+                        className={`dropdown-option ${
+                          selectedSenderId === "" ? "selected" : ""
+                        }`}
+                        onClick={() => handleSenderSelect("")}
+                      >
+                        -- Select --
+                      </div>
 
-                {senderIds
-                  .filter((item) => item.id !== 0)
-                  .map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {getDisplayName(item)}
-                    </option>
-                  ))}
-              </select>
-                </div>
+                      {showAllOption && (
+                        <div
+                          className={`dropdown-option ${
+                            String(selectedSenderId) === "0" ? "selected" : ""
+                          }`}
+                          onClick={() => handleSenderSelect(0)}
+                        >
+                          ALL
+                        </div>
+                      )}
+
+                      {filteredSenderIds.length > 0 ? (
+                        filteredSenderIds.map((item) => (
+                          <div
+                            key={item.id}
+                            className={`dropdown-option ${
+                              String(selectedSenderId) === String(item.id)
+                                ? "selected"
+                                : ""
+                            }`}
+                            onClick={() => handleSenderSelect(item.id)}
+                          >
+                            {getDisplayName(item)}
+                          </div>
+                        ))
+                      ) : (
+                        !showAllOption && (
+                          <div className="dropdown-no-results">No options found</div>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
 
                 {/* Circle */}
-
-                <div className="routing-modal-field">
+                <div className="routing-modal-field" ref={circleDropdownRef}>
                 <label>
-                    Circle <span>*</span>
+                  Circle <span>*</span>
                 </label>
 
-                <select
-                    value={selectedCircle}
-                    onChange={(e) => setSelectedCircle(e.target.value)}
-                >
-                    <option value="">-- Select --</option>
+                <div className="custom-user-dropdown">
+                  <button
+                    type="button"
+                    className={`dropdown-trigger ${isCircleOpen ? "active" : ""}`}
+                    onClick={() => {
+                      setIsCircleOpen((prev) => !prev);
+                      setIsCarrierOpen(false);
+                    }}
+                  >
+                    <p
+                      className={`trigger-text ${!selectedCircleObj ? "placeholder" : ""}`}
+                    >
+                      {selectedCircleObj ? getDisplayName(selectedCircleObj) : "-- Select --"}
+                    </p>
+                    {isCircleOpen ? (
+                      <ChevronUp size={16} className="chevron-icon" />
+                    ) : (
+                      <ChevronDown size={16} className="chevron-icon" />
+                    )}
+                  </button>
 
-                    {circles.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {getDisplayName(item)}
-                    </option>
-                  ))}
-                </select>
+                  {isCircleOpen && (
+                    <div className="dropdown-menu">
+                      <div className="dropdown-search-container">
+                        <input
+                          type="text"
+                          className="dropdown-search-input"
+                          placeholder="Search circle..."
+                          value={circleSearchTerm}
+                          onChange={(e) => setCircleSearchTerm(e.target.value)}
+                          autoFocus
+                        />
+                      </div>
+
+                      <div className="dropdown-options-list">
+                        <div
+                          className={`dropdown-option ${!selectedCircle ? "selected" : ""}`}
+                          onClick={() => handleCircleSelect("")}
+                        >
+                          -- Select --
+                        </div>
+
+                        {filteredCircles.length > 0 ? (
+                          filteredCircles.map((item) => (
+                            <div
+                              key={item.id}
+                              className={`dropdown-option ${
+                                String(selectedCircle) === String(item.id) ? "selected" : ""
+                              }`}
+                              onClick={() => handleCircleSelect(item.id)}
+                            >
+                              {getDisplayName(item)}
+                            </div>
+                          ))
+                        ) : (
+                          <div className="dropdown-no-results">No options found</div>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
+              </div>
 
-                {/* Carrier */}
-                <div className="routing-modal-field">
+               {/* Carrier */}
+              <div className="routing-modal-field" ref={carrierDropdownRef}>
                 <label>
-                    Carrier <span>*</span>
+                  Carrier <span>*</span>
                 </label>
 
-                <select
-                    value={selectedCarrier}
-                    onChange={(e) => setSelectedCarrier(e.target.value)}
-                >
-                    <option value="">-- Select --</option>
-                    {carriers.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {getDisplayName(item)}
-                      </option>
-                    ))}
-                </select>
+                <div className="custom-user-dropdown">
+                  <button
+                    type="button"
+                    className={`dropdown-trigger ${isCarrierOpen ? "active" : ""}`}
+                    onClick={() => {
+                      setIsCarrierOpen((prev) => !prev);
+                      setIsCircleOpen(false);
+                    }}
+                  >
+                    <p
+                      className={`trigger-text ${!selectedCarrierObj ? "placeholder" : ""}`}
+                    >
+                      {selectedCarrierObj ? getDisplayName(selectedCarrierObj) : "-- Select --"}
+                    </p>
+                    {isCarrierOpen ? (
+                      <ChevronUp size={16} className="chevron-icon" />
+                    ) : (
+                      <ChevronDown size={16} className="chevron-icon" />
+                    )}
+                  </button>
+
+                  {isCarrierOpen && (
+                    <div className="dropdown-menu">
+                      <div className="dropdown-search-container">
+                        <input
+                          type="text"
+                          className="dropdown-search-input"
+                          placeholder="Search carrier..."
+                          value={carrierSearchTerm}
+                          onChange={(e) => setCarrierSearchTerm(e.target.value)}
+                          autoFocus
+                        />
+                      </div>
+
+                      <div className="dropdown-options-list">
+                        <div
+                          className={`dropdown-option ${!selectedCarrier ? "selected" : ""}`}
+                          onClick={() => handleCarrierSelect("")}
+                        >
+                          -- Select --
+                        </div>
+
+                        {filteredCarriers.length > 0 ? (
+                          filteredCarriers.map((item) => (
+                            <div
+                              key={item.id}
+                              className={`dropdown-option ${
+                                String(selectedCarrier) === String(item.id) ? "selected" : ""
+                              }`}
+                              onClick={() => handleCarrierSelect(item.id)}
+                            >
+                              {getDisplayName(item)}
+                            </div>
+                          ))
+                        ) : (
+                          <div className="dropdown-no-results">No options found</div>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
+              </div>
 
                 {/* Type */}
                 <div className="routing-modal-field">
@@ -577,26 +1028,75 @@ const updateUserRouting = async () => {
                 </div>
                 </div>
 
-                {/* Group */}
+              {/* Group */}
 
-                <div className="routing-modal-field">
-                <label>
-                    Group <span>*</span>
-                </label>
+            <div className="routing-modal-field" ref={groupDropdownRef}>
+            <label>
+              Group <span>*</span>
+            </label>
 
-                <select
-                    value={selectedGroup}
-                    onChange={(e) => setSelectedGroup(e.target.value)}
+            <div className="custom-user-dropdown">
+              <button
+                type="button"
+                className={`dropdown-trigger ${isGroupOpen ? "active" : ""}`}
+                onClick={() => {
+                  setIsGroupOpen((prev) => !prev);
+                  setIsSenderOpen(false);
+                }}
+              >
+                <p
+                  className={`trigger-text ${!selectedGroupObj ? "placeholder" : ""}`}
                 >
-                    <option value="">-- Select --</option>
+                  {selectedGroupObj ? selectedGroupObj.name : "-- Select --"}
+                </p>
+                {isGroupOpen ? (
+                  <ChevronUp size={16} className="chevron-icon" />
+                ) : (
+                  <ChevronDown size={16} className="chevron-icon" />
+                )}
+              </button>
 
-                    {groups.map((item) => (
-                    <option key={item.id} value={item.id}>
-                        {item.name}
-                    </option>
-                    ))}
-                </select>
+              {isGroupOpen && (
+                <div className="dropdown-menu">
+                  <div className="dropdown-search-container">
+                    <input
+                      type="text"
+                      className="dropdown-search-input"
+                      placeholder="Search group..."
+                      value={groupSearchTerm}
+                      onChange={(e) => setGroupSearchTerm(e.target.value)}
+                      autoFocus
+                    />
+                  </div>
+
+                  <div className="dropdown-options-list">
+                    <div
+                      className={`dropdown-option ${!selectedGroup ? "selected" : ""}`}
+                      onClick={() => handleGroupSelect("")}
+                    >
+                      -- Select --
+                    </div>
+
+                    {filteredGroups.length > 0 ? (
+                      filteredGroups.map((item) => (
+                        <div
+                          key={item.id}
+                          className={`dropdown-option ${
+                            String(selectedGroup) === String(item.id) ? "selected" : ""
+                          }`}
+                          onClick={() => handleGroupSelect(item.id)}
+                        >
+                          {item.name}
+                        </div>
+                      ))
+                    ) : (
+                      <div className="dropdown-no-results">No options found</div>
+                    )}
+                  </div>
                 </div>
+              )}
+            </div>
+          </div>
 
             </div>
 
@@ -707,69 +1207,236 @@ const updateUserRouting = async () => {
 
                       <div className="routing-modal-body">
 
-                        {/* Sender ID */}
-                        <div className="routing-modal-field">
-                          <label>
-                            Sender ID <span>*</span>
-                          </label>
+                    {/* Sender ID */}
+                    <div className="routing-modal-field" ref={editSenderRef}>
+                    <label>
+                      Sender ID <span>*</span>
+                    </label>
 
-                          <select
-                            value={editSenderId}
-                            onChange={(e) => setEditSenderId(e.target.value)}
-                          >
-                            <option value="">-- Select --</option>
+                    <div className="custom-user-dropdown">
+                      <button
+                        type="button"
+                        className={`dropdown-trigger ${editSenderOpen ? "active" : ""}`}
+                        onClick={() => {
+                          const next = !editSenderOpen;
+                          closeAllEditDropdowns();
+                          setEditSenderOpen(next);
+                        }}
+                      >
+                        <p
+                          className={`trigger-text ${
+                            editSenderId === "" || editSenderId === undefined ? "placeholder" : ""
+                          }`}
+                        >
+                          {selectedEditSenderLabel}
+                        </p>
+                        {editSenderOpen ? (
+                          <ChevronUp size={16} className="chevron-icon" />
+                        ) : (
+                          <ChevronDown size={16} className="chevron-icon" />
+                        )}
+                      </button>
 
-                            <option value={0}>ALL</option>
+                      {editSenderOpen && (
+                        <div className="dropdown-menu">
+                          <div className="dropdown-search-container">
+                            <input
+                              type="text"
+                              className="dropdown-search-input"
+                              placeholder="Search sender ID..."
+                              value={editSenderSearch}
+                              onChange={(e) => setEditSenderSearch(e.target.value)}
+                              autoFocus
+                            />
+                          </div>
 
-                            {senderIds
-                              .filter((item) => item.id !== 0)
-                              .map((item) => (
-                                <option key={item.id} value={item.id}>
-                                  {getDisplayName(item)}
-                                </option>
-                              ))}
-                          </select>
-                        </div>
-
-                        {/* Circle */}
-                        <div className="routing-modal-field">
-                          <label>
-                            Circle <span>*</span>
-                          </label>
-
-                          <select
-                              value={editCircle}
-                              onChange={(e) => setEditCircle(e.target.value)}
+                          <div className="dropdown-options-list">
+                            <div
+                              className={`dropdown-option ${
+                                editSenderId === "" ? "selected" : ""
+                              }`}
+                              onClick={() => handleEditSenderSelect("")}
                             >
-                            <option value="">-- Select --</option>
+                              -- Select --
+                            </div>
 
-                            {circles.map((item) => (
-                              <option key={item.id} value={item.id}>
-                                {getDisplayName(item)}
-                              </option>
-                            ))}
-                          </select>
+                            {showEditAllOption && (
+                              <div
+                                className={`dropdown-option ${
+                                  String(editSenderId) === "0" ? "selected" : ""
+                                }`}
+                                onClick={() => handleEditSenderSelect(0)}
+                              >
+                                ALL
+                              </div>
+                            )}
+
+                            {filteredEditSenderIds.length > 0 ? (
+                              filteredEditSenderIds.map((item) => (
+                                <div
+                                  key={item.id}
+                                  className={`dropdown-option ${
+                                    String(editSenderId) === String(item.id) ? "selected" : ""
+                                  }`}
+                                  onClick={() => handleEditSenderSelect(item.id)}
+                                >
+                                  {getDisplayName(item)}
+                                </div>
+                              ))
+                            ) : (
+                              !showEditAllOption && (
+                                <div className="dropdown-no-results">No options found</div>
+                              )
+                            )}
+                          </div>
                         </div>
+                      )}
+                    </div>
+                  </div>
 
-                        {/* Carrier */}
-                        <div className="routing-modal-field">
-                          <label>
-                            Carrier <span>*</span>
-                          </label>
+                    {/* Circle */}
+                    <div className="routing-modal-field" ref={editCircleRef}>
+                    <label>
+                      Circle <span>*</span>
+                    </label>
 
-                          <select
-                            value={editCarrier}
-                            onChange={(e) => setEditCarrier(e.target.value)}
-                          >
-                            <option value="">-- Select --</option>
+                    <div className="custom-user-dropdown">
+                      <button
+                        type="button"
+                        className={`dropdown-trigger ${editCircleOpen ? "active" : ""}`}
+                        onClick={() => {
+                          const next = !editCircleOpen;
+                          closeAllEditDropdowns();
+                          setEditCircleOpen(next);
+                        }}
+                      >
+                        <p
+                          className={`trigger-text ${!selectedEditCircleObj ? "placeholder" : ""}`}
+                        >
+                          {selectedEditCircleObj
+                            ? getDisplayName(selectedEditCircleObj)
+                            : "-- Select --"}
+                        </p>
+                        {editCircleOpen ? (
+                          <ChevronUp size={16} className="chevron-icon" />
+                        ) : (
+                          <ChevronDown size={16} className="chevron-icon" />
+                        )}
+                      </button>
 
-                            {carriers.map((item) => (
-                              <option key={item.id} value={item.id}>
-                                {getDisplayName(item)}
-                              </option>
-                            ))}
-                          </select>
+                      {editCircleOpen && (
+                        <div className="dropdown-menu">
+                          <div className="dropdown-search-container">
+                            <input
+                              type="text"
+                              className="dropdown-search-input"
+                              placeholder="Search circle..."
+                              value={editCircleSearch}
+                              onChange={(e) => setEditCircleSearch(e.target.value)}
+                              autoFocus
+                            />
+                          </div>
+
+                          <div className="dropdown-options-list">
+                            <div
+                              className={`dropdown-option ${!editCircle ? "selected" : ""}`}
+                              onClick={() => handleEditCircleSelect("")}
+                            >
+                              -- Select --
+                            </div>
+
+                            {filteredEditCircles.length > 0 ? (
+                              filteredEditCircles.map((item) => (
+                                <div
+                                  key={item.id}
+                                  className={`dropdown-option ${
+                                    String(editCircle) === String(item.id) ? "selected" : ""
+                                  }`}
+                                  onClick={() => handleEditCircleSelect(item.id)}
+                                >
+                                  {getDisplayName(item)}
+                                </div>
+                              ))
+                            ) : (
+                              <div className="dropdown-no-results">No options found</div>
+                            )}
+                          </div>
                         </div>
+                      )}
+                    </div>
+                  </div>
+
+                    {/* Carrier */}
+                    <div className="routing-modal-field" ref={editCarrierRef}>
+                    <label>
+                      Carrier <span>*</span>
+                    </label>
+
+                    <div className="custom-user-dropdown">
+                      <button
+                        type="button"
+                        className={`dropdown-trigger ${editCarrierOpen ? "active" : ""}`}
+                        onClick={() => {
+                          const next = !editCarrierOpen;
+                          closeAllEditDropdowns();
+                          setEditCarrierOpen(next);
+                        }}
+                      >
+                        <p
+                          className={`trigger-text ${!selectedEditCarrierObj ? "placeholder" : ""}`}
+                        >
+                          {selectedEditCarrierObj
+                            ? getDisplayName(selectedEditCarrierObj)
+                            : "-- Select --"}
+                        </p>
+                        {editCarrierOpen ? (
+                          <ChevronUp size={16} className="chevron-icon" />
+                        ) : (
+                          <ChevronDown size={16} className="chevron-icon" />
+                        )}
+                      </button>
+
+                      {editCarrierOpen && (
+                        <div className="dropdown-menu">
+                          <div className="dropdown-search-container">
+                            <input
+                              type="text"
+                              className="dropdown-search-input"
+                              placeholder="Search carrier..."
+                              value={editCarrierSearch}
+                              onChange={(e) => setEditCarrierSearch(e.target.value)}
+                              autoFocus
+                            />
+                          </div>
+
+                          <div className="dropdown-options-list">
+                            <div
+                              className={`dropdown-option ${!editCarrier ? "selected" : ""}`}
+                              onClick={() => handleEditCarrierSelect("")}
+                            >
+                              -- Select --
+                            </div>
+
+                            {filteredEditCarriers.length > 0 ? (
+                              filteredEditCarriers.map((item) => (
+                                <div
+                                  key={item.id}
+                                  className={`dropdown-option ${
+                                    String(editCarrier) === String(item.id) ? "selected" : ""
+                                  }`}
+                                  onClick={() => handleEditCarrierSelect(item.id)}
+                                >
+                                  {getDisplayName(item)}
+                                </div>
+                              ))
+                            ) : (
+                              <div className="dropdown-no-results">No options found</div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
 
                         {/* Type */}
                         <div className="routing-modal-field">
@@ -790,25 +1457,75 @@ const updateUserRouting = async () => {
                           </div>
                         </div>
 
-                        {/* Group */}
-                        <div className="routing-modal-field">
-                          <label>
-                            Group <span>*</span>
-                          </label>
+                    {/* Group */}
+                    <div className="routing-modal-field" ref={editGroupRef}>
+                    <label>
+                      Group <span>*</span>
+                    </label>
 
-                          <select
-                            value={editGroup}
-                            onChange={(e) => setEditGroup(e.target.value)}
-                          >
-                            <option value="">-- Select --</option>
+                    <div className="custom-user-dropdown">
+                      <button
+                        type="button"
+                        className={`dropdown-trigger ${editGroupOpen ? "active" : ""}`}
+                        onClick={() => {
+                          const next = !editGroupOpen;
+                          closeAllEditDropdowns();
+                          setEditGroupOpen(next);
+                        }}
+                      >
+                        <p
+                          className={`trigger-text ${!selectedEditGroupObj ? "placeholder" : ""}`}
+                        >
+                          {selectedEditGroupObj ? selectedEditGroupObj.name : "-- Select --"}
+                        </p>
+                        {editGroupOpen ? (
+                          <ChevronUp size={16} className="chevron-icon" />
+                        ) : (
+                          <ChevronDown size={16} className="chevron-icon" />
+                        )}
+                      </button>
 
-                            {groups.map((item) => (
-                              <option key={item.id} value={item.id}>
-                                {item.name}
-                              </option>
-                            ))}
-                          </select>
+                      {editGroupOpen && (
+                        <div className="dropdown-menu">
+                          <div className="dropdown-search-container">
+                            <input
+                              type="text"
+                              className="dropdown-search-input"
+                              placeholder="Search group..."
+                              value={editGroupSearch}
+                              onChange={(e) => setEditGroupSearch(e.target.value)}
+                              autoFocus
+                            />
+                          </div>
+
+                          <div className="dropdown-options-list">
+                            <div
+                              className={`dropdown-option ${!editGroup ? "selected" : ""}`}
+                              onClick={() => handleEditGroupSelect("")}
+                            >
+                              -- Select --
+                            </div>
+
+                            {filteredEditGroups.length > 0 ? (
+                              filteredEditGroups.map((item) => (
+                                <div
+                                  key={item.id}
+                                  className={`dropdown-option ${
+                                    String(editGroup) === String(item.id) ? "selected" : ""
+                                  }`}
+                                  onClick={() => handleEditGroupSelect(item.id)}
+                                >
+                                  {item.name}
+                                </div>
+                              ))
+                            ) : (
+                              <div className="dropdown-no-results">No options found</div>
+                            )}
+                          </div>
                         </div>
+                      )}
+                    </div>
+                  </div>
 
                       </div>
 

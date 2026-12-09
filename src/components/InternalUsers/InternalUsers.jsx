@@ -666,7 +666,8 @@ const handleConfirmDiscard = () => {
                 placeholder="Enter username"
                 value={username}
                 onChange={(e) => {
-                setUsername(e.target.value);
+                const sanitizedValue = e.target.value.replace(/\s+/g, "");
+                setUsername(sanitizedValue);
 
                 if (errors.username) {
                     setErrors((prev) => ({

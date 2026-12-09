@@ -387,6 +387,9 @@ const ManageConnect = () => {
         setGroupSearchTerm("");
         setIsGroupOpen(false);
 
+        // Refresh group kannel load after successful update
+        await getGroupKannelLoad();
+
         setTimeout(() => {
           setToastMessage("");
         }, 2000);

@@ -60,23 +60,24 @@ const senderIds = [
 ];
 
   //Live Traffic
- const getCurrentTelcoSummary = async () => {
-  setLoading(true);
+ const getCurrentTelcoSummary = async ({ isInitial = false } = {}) => {
+  // Only show full-table loader on initial load or when table is empty
+  if (isInitial || liveTraffic.length === 0) {
+    setLoading(true);
+  } else {
+    setIsRefreshing(true); // Optional subtle indicator without unmounting rows
+  }
 
   try {
-    const response = await fetch(
-      Endpoints.get("currentTelcoSummary"),
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: userData?.authJwtToken || "",
-        },
-      }
-    );
+    const response = await fetch(Endpoints.get("currentTelcoSummary"), {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: userData?.authJwtToken || "",
+      },
+    });
 
     const text = await response.text();
-
     console.log("Raw Response:", text);
 
     try {
@@ -106,38 +107,40 @@ const senderIds = [
       setLiveTraffic(parsedData);
     }
 
-    // Reset timer whenever API finishes successfully
-    setSecondsAgo(0);
-
+    setSecondsLeft(15);
   } catch (error) {
     console.error(error);
     setLiveTraffic([]);
   } finally {
     setLoading(false);
+    setIsRefreshing(false);
   }
 };
+
+const [secondsLeft, setSecondsLeft] = useState(15);
 
 useEffect(() => {
   if (activeTab !== "live") return;
 
-  // Initial API call
-  getCurrentTelcoSummary();
+  setSecondsLeft(15);
+  getCurrentTelcoSummary({ isInitial: true });
 
-  // Refresh every 4 seconds only while Live Traffic is active
   const interval = setInterval(() => {
-    getCurrentTelcoSummary();
-  }, 4000);
+    getCurrentTelcoSummary({ isInitial: false });
+  }, 15000);
 
   return () => clearInterval(interval);
 }, [activeTab]);
 
 useEffect(() => {
+  if (activeTab !== "live") return;
+
   const timer = setInterval(() => {
-    setSecondsAgo((prev) => prev + 1);
+    setSecondsLeft((prev) => (prev <= 1 ? 15 : prev - 1));
   }, 1000);
 
   return () => clearInterval(timer);
-}, []);
+}, [activeTab]);
 
 //Traffic History
 const getConnectSummary = async () => {
@@ -469,7 +472,7 @@ const handleExportXLSX = () => {
             </span>
 
             <span className="updated">
-                Updated {secondsAgo}s ago
+                Updated {secondsLeft}s ago
             </span>
           </div>
 
