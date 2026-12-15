@@ -807,10 +807,12 @@ const currentDepartments = filteredDepartments.slice(
                         Department Name <span>*</span>
                     </label>
 
+                    <div className="locked-select">    
                     <input
                         type="text"
                         className={editDeptErrors.deptName ? "error-input" : ""}
                         value={editDeptForm.deptName || ""}
+                        disabled
                         onChange={(e) => {
                         setEditDeptForm({
                             ...editDeptForm,
@@ -821,6 +823,8 @@ const currentDepartments = filteredDepartments.slice(
                         }
                         }}
                     />
+                    <Lock size={18} className="dept-lock-icon" />
+                    </div>
                     {editDeptErrors.deptName && (
                         <span className="dept-error-text">
                         ⚠{" "}

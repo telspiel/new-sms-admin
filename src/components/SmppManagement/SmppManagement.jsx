@@ -154,7 +154,7 @@ const SmppManagement = () => {
                   <td>{item.bindTime || "-"}</td>
                   <td>{item.bindType || "-"}</td>
                   <td className="font-bold">{String(item.isAlive ?? true)}</td>
-                  <td>{item.remoteAddress || "-"}</td>
+                  <td>{item.remoteAdd || "-"}</td>
                 </tr>
               ))
             ) : (

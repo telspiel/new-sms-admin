@@ -349,7 +349,7 @@
   width:450px;
   background:#fff;
   border-radius:20px;
-  overflow:hidden;
+  /* overflow:hidden; */
 }
 
 .routing-modal-header{
