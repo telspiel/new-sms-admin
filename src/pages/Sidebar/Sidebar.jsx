@@ -255,7 +255,7 @@ function Sidebar({ isOpen }) {
                 </NavLink>
               </li>
 
-              {/* <li>
+              <li>
                 <NavLink
                   to="/error-code-report"
                   className={({ isActive }) =>
@@ -264,7 +264,7 @@ function Sidebar({ isOpen }) {
                 >
                   Error Code Wise Report
                 </NavLink>
-              </li> */}
+              </li>
 
               {/* <li>
                 <NavLink
